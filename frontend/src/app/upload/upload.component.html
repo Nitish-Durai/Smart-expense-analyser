@@ -1,0 +1,77 @@
+<div class="upload-page">
+  <div class="upload-hero">
+    <div class="hero-icon">📊</div>
+    <h1>Analyze Your Expenses</h1>
+    <p class="hero-subtitle">Upload your bank statement (PDF or CSV) and get instant insights</p>
+  </div>
+
+  <!-- Drop Zone -->
+  <div
+    class="drop-zone"
+    [class.dragging]="isDragging()"
+    [class.has-file]="selectedFile()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()"
+  >
+    <input
+      #fileInput
+      type="file"
+      id="file-input"
+      accept=".csv,.pdf"
+      hidden
+      (change)="onFileInput($event)"
+    />
+
+    @if (!selectedFile()) {
+      <div class="drop-content">
+        <div class="drop-icon">☁️</div>
+        <p class="drop-text">Drag & drop your file here</p>
+        <p class="drop-hint">or click to browse</p>
+        <div class="file-types">
+          <span class="badge">PDF</span>
+          <span class="badge">CSV</span>
+          <span class="badge-note">Max 5 MB</span>
+        </div>
+      </div>
+    } @else {
+      <div class="file-preview">
+        <div class="file-icon">📄</div>
+        <div class="file-info">
+          <span class="file-name">{{ selectedFile()!.name }}</span>
+          <span class="file-size">{{ (selectedFile()!.size / 1024).toFixed(1) }} KB</span>
+        </div>
+        <button class="remove-btn" (click)="$event.stopPropagation(); reset()">✕</button>
+      </div>
+    }
+  </div>
+
+  <!-- Progress Bar -->
+  @if (state() === 'uploading') {
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progress()"></div>
+      </div>
+      <span class="progress-text">Processing... {{ progress() }}%</span>
+    </div>
+  }
+
+  <!-- Status Message -->
+  @if (message()) {
+    <div class="status-message" [class.success]="state() === 'success'" [class.error]="state() === 'error'">
+      {{ state() === 'success' ? '✅' : '❌' }} {{ message() }}
+    </div>
+  }
+
+  <!-- Upload Button -->
+  @if (selectedFile() && state() !== 'uploading' && state() !== 'success') {
+    <button class="upload-btn" (click)="upload()">
+      <span>🚀</span> Process Statement
+    </button>
+  }
+
+  @if (state() === 'success') {
+    <p class="redirect-msg">Redirecting to dashboard...</p>
+  }
+</div>

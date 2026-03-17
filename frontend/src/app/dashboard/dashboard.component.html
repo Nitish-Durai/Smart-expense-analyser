@@ -1,0 +1,103 @@
+@if (loading()) {
+  <div class="loading-screen">
+    <div class="spinner"></div>
+    <p>Loading your insights...</p>
+  </div>
+} @else if (error()) {
+  <div class="error-screen">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error() }}</p>
+    <button class="btn-primary" (click)="goToUpload()">Upload a Statement</button>
+  </div>
+} @else {
+  <div class="dashboard">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <div class="card card-total">
+        <div class="card-label">Total Transactions</div>
+        <div class="card-value">{{ analytics()!.totalTransactions }}</div>
+      </div>
+      <div class="card card-debit">
+        <div class="card-label">Total Debits</div>
+        <div class="card-value">{{ formatAmount(analytics()!.totalDebit) }}</div>
+      </div>
+      <div class="card card-credit">
+        <div class="card-label">Total Credits</div>
+        <div class="card-value">{{ formatAmount(analytics()!.totalCredit) }}</div>
+      </div>
+      <div class="card card-net">
+        <div class="card-label">Net Balance</div>
+        <div class="card-value" [class.positive]="analytics()!.totalCredit > analytics()!.totalDebit">
+          {{ formatAmount(analytics()!.totalCredit - analytics()!.totalDebit) }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <canvas #barCanvas></canvas>
+      </div>
+      <div class="chart-card">
+        <canvas #pieCanvas></canvas>
+      </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="table-card">
+      <div class="table-header">
+        <h2>📋 Transaction History</h2>
+        <span class="total-count">{{ transactions().length }} records</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tx of pagedTransactions; track tx.id) {
+              <tr>
+                <td>{{ tx.date }}</td>
+                <td class="desc-cell" [title]="tx.description">{{ tx.description }}</td>
+                <td>
+                  <span class="category-badge" [style.background-color]="getCategoryColor(tx.category) + '33'" [style.color]="getCategoryColor(tx.category)">
+                    {{ tx.category }}
+                  </span>
+                </td>
+                <td>
+                  <span class="type-badge" [class.debit]="tx.type === 'DEBIT'" [class.credit]="tx.type === 'CREDIT'">
+                    {{ tx.type }}
+                  </span>
+                </td>
+                <td class="amount-cell" [class.debit-amount]="tx.type === 'DEBIT'" [class.credit-amount]="tx.type === 'CREDIT'">
+                  {{ tx.type === 'DEBIT' ? '-' : '+' }}{{ formatAmount(tx.amount) }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button (click)="prevPage()" [disabled]="currentPage() === 1">‹ Prev</button>
+          <span>Page {{ currentPage() }} of {{ totalPages }}</span>
+          <button (click)="nextPage()" [disabled]="currentPage() === totalPages">Next ›</button>
+        </div>
+      }
+    </div>
+
+    <div class="dashboard-footer">
+      <button class="btn-secondary" (click)="goToUpload()">📤 Upload Another Statement</button>
+      <button class="btn-secondary" (click)="loadData()">🔄 Refresh</button>
+    </div>
+  </div>
+}

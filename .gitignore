@@ -1,0 +1,96 @@
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ==============================
+# Node / NestJS / Angular
+# ==============================
+node_modules/
+dist/
+build/
+.angular/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.tsbuildinfo
+
+# ==============================
+# Python Service
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+*.egg
+.env/
+venv/
+env/
+.venv/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+*.pyo
+*.pyd
+
+# ==============================
+# MySQL / Database
+# ==============================
+*.sql.bak
+dump.sql
+mysql-data/
+db-data/
+
+# ==============================
+# Docker
+# ==============================
+docker-compose.override.yml
+
+# ==============================
+# OS Generated Files
+# ==============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ==============================
+# IDE / Editor
+# ==============================
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==============================
+# Logs & Temp Files
+# ==============================
+logs/
+*.log
+tmp/
+temp/
+coverage/
+.nyc_output/
+
+# ==============================
+# Uploads / User Data
+# ==============================
+uploads/
+*.pdf
+*.csv
